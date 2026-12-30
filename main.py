@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 from utils import generateSchTable, getSchedule
-from testUtils import TestgetSchedule, TestgenerateSchTable
+from draft_solver import DraftRequest, solve_draft
 
 app = FastAPI()
 
@@ -26,26 +26,6 @@ def schedule(req: Req):
     return schedule
 
 @app.post("/undistributed-schedule")
-def Schedule(req: Req):
-    """
-    Generate Schedule Without Equal Distribution.
-
-    This endpoint generates a schedule without ensuring equal distribution of 
-    shifts among employees. It focuses on covering all shifts based on employee 
-    availability and preferences, without prioritizing equal shift distribution.
-
-    Args:
-        req (RequestBody): The request body containing the list of employees and shifts.
-
-    Returns:
-        dict: A dictionary containing the generated schedule.
-    """
-    employees = req.employees
-    shifts = req.shifts
-    hour_bank = req.hour_bank
-    flex_hours = req.flex_hours
-    schTable = TestgenerateSchTable(employees, shifts)
-    schedule = TestgetSchedule(employees, shifts, schTable, hour_bank, flex_hours)
-    return schedule
-
-
+def schedule_draft(req: DraftRequest):
+    """Return the best available coverage, including partially staffed days."""
+    return solve_draft(req)

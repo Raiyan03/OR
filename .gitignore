@@ -1,3 +1,20 @@
 __pycache__/
 venv/
 test.py
+# Local settings, secrets and generated files
+.env
+.env.*
+!.env.example
+.venv/
+*.py[cod]
+*.log
+*.pem
+*.key
+*.pfx
+*.p12
+.pytest_cache/
+.vs/
+.vscode/
+.idea/
+.DS_Store
+AGENTS.md
